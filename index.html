@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ADIXT VIEWER · GLOW EDITION · ADI</title>
+    <!-- external styles & fonts -->
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,700;14..32,800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- animated background canvas (moving pentagons) -->
+    <canvas id="bgCanvas"></canvas>
+    <div class="glow-overlay"></div>
+
+    <!-- password protected entry gate -->
+    <div class="password-overlay" id="passwordOverlay">
+        <div class="glass-card">
+            <h2 style="color:#c0e4ff;">✦ ADIXT CORE ✦</h2>
+            <input type="password" id="passwordInput" class="password-input" placeholder="passcode" style="background:#031b2f; border:1px solid #2c9eff; border-radius: 60px; padding:14px; width:100%; color:white;">
+            <button class="unlock-btn" id="unlockBtn" style="margin-top:24px; width:100%; background: linear-gradient(95deg,#0f4c81,#0284c7); border:none; border-radius:60px; padding:12px; font-weight:bold; color:white; cursor:pointer;">⟡ UNLOCK REALM ⟡</button>
+            <div id="passwordError" style="color:#ffbe76; margin-top: 12px;"></div>
+        </div>
+    </div>
+
+    <!-- main application (hidden until unlock) -->
+    <div class="main-app" id="mainApp">
+        <div class="container">
+            <div class="header">
+                <h1>⚡ SOURCE VIEWER · GLOW EDITION</h1>
+                <p>deep extraction · moving pentagons · ADI intelligence</p>
+            </div>
+            <div class="input-section">
+                <div class="input-group">
+                    <input type="text" id="urlInput" placeholder="https://example.com" autocomplete="url">
+                    <button class="btn-glow" id="fetchBtn">⟐ EXTRACT CODE ⟐</button>
+                </div>
+                <div class="options" id="optionsContainer">
+                    <button class="option-btn active" data-type="full">📦 Full HTML (Embedded)</button>
+                    <button class="option-btn" data-type="html">🌐 HTML Only</button>
+                    <button class="option-btn" data-type="css">🎨 CSS Only</button>
+                    <button class="option-btn" data-type="js">⚡ JavaScript</button>
+                    <button class="option-btn" data-type="text">📄 Text Content</button>
+                    <button class="option-btn" data-type="raw">🔧 Raw Source</button>
+                </div>
+                <div class="status" id="status" style="color:#90d0ff; font-size:13px; margin-top:12px;"></div>
+            </div>
+            <div class="output-section" id="output">
+                <div class="empty-state" style="text-align:center; padding:60px; color:#6b9fd1;">
+                    <div style="font-size:3rem;">🌀</div>
+                    <p>enter URL & choose mode .. glowing pentagon core awaits</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADI quantum bot widget -->
+    <div class="bot-widget">
+        <div class="chat-toggle" id="chatToggleBtn"><div class="glowing-bot-logo"></div></div>
+        <div class="chat-panel" id="chatPanel">
+            <div class="chat-header">✦ ADI · Quantum Guide ✦</div>
+            <div class="chat-messages" id="chatMessages"><div class="msg bot">I am ADI. Need help? Ask me about source extraction, embedded ressources or the glowing pentagon dimension.</div></div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Message ADI...">
+                <button id="sendChatBtn" style="background:#1e6bc7; border:none; border-radius:40px; padding:0 18px; color:white; cursor:pointer;">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- main logic bundle -->
+    <script src="script.js"></script>
+</body>
+</html>
